@@ -1,22 +1,17 @@
 # StructuPath Herdr Plugins
 
-Four plugins for [Herdr](https://herdr.dev), the terminal agent multiplexer — built and maintained by [StructuPath](https://github.com/StructuPath). All four are public, marketplace-listed (they carry the `herdr-plugin` topic), and verified on **herdr 0.7.5**.
+Four plugins for [Herdr](https://herdr.dev), the terminal agent multiplexer — built and maintained by [StructuPath](https://github.com/StructuPath). They are public on GitHub. Each plugin has its own minimum and tested Herdr versions; see the **canonical guide at [herdr.structupath.ai](https://herdr.structupath.ai)** for the current, pinned details.
 
 | Plugin | ID | Repo | Purpose |
 |---|---|---|---|
 | [Browser](Browser) | `structupath.browser` | [herdr-browser](https://github.com/StructuPath/herdr-browser) | A live, drivable web browser inside a Herdr pane |
 | [Guard](Guard) | `structupath.guard` | [herdr-guard](https://github.com/StructuPath/herdr-guard) | Cross-agent command policy: audit, alert, interrupt |
-| [Swarm](Swarm) | `structupath.swarm` | [herdr-swarm](https://github.com/StructuPath/herdr-swarm) | Run N *identical* agents in parallel, safely, worktree-per-agent |
+| [Swarm](Swarm) | `structupath.swarm` | [herdr-swarm](https://github.com/StructuPath/herdr-swarm) | Try one task several ways in parallel (worktree per agent), compare, and land the winner |
 | [Conductor](Conductor) | `structupath.conductor` | [herdr-conductor](https://github.com/StructuPath/herdr-conductor) | Orchestrate a *role-differentiated* feature team as visible agent panes |
 
-**Swarm vs Conductor:** Swarm fans out N interchangeable agents into git worktrees and you keep the best result. Conductor runs a *team of different roles* (builder, validator, reviewer…), each a real attachable pane, driven by an orchestrating agent.
+**Swarm vs Conductor:** Swarm fans out agents into its own git worktrees and you keep the best result. Conductor runs a *team of different roles* (builder, validator, reviewer…), each a real attachable pane, driven by an orchestrating agent.
 
-The three orchestration plugins compose:
-
-```
-CONDUCTOR decides  →  SWARM isolates          →  GUARD enforces
-(role dispatch)       (worktree per writer)      (command policy / audit)
-```
+The plugins can be installed together, but they do **not** form one automatic runtime pipeline: Conductor creates and reconciles its own worktrees and does not delegate to Swarm, and each plugin runs independently.
 
 ## Install
 
@@ -52,5 +47,5 @@ herdr plugin action invoke <action_id> --plugin <plugin_id>
 
 - **Config:** `~/.config/herdr/` (`config.toml`; `plugins.json` is the package registry).
 - **Keybindings:** Herdr plugins cannot ship default keybindings — add your own `[[keys.command]]` entries in `config.toml` (examples on each plugin page).
-- **Docs:** each repo's `README.md` is the authoritative reference; these wiki pages are the practical guide.
+- **Docs:** the canonical guide is [herdr.structupath.ai](https://herdr.structupath.ai), and each repo's `README.md` is the detailed reference. These wiki pages are short summaries and may lag behind.
 - **License:** MIT © StructuPath, all four.
