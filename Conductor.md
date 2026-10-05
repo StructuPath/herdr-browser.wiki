@@ -1,6 +1,6 @@
 # 🎩 Conductor (`structupath.conductor`)
 
-**Mental model:** "Run a *team* — a builder, a validator, a reviewer — each as a real, visible, attachable agent pane, with one orchestrator driving them." Unlike [Swarm's](Swarm) N-identical fan-out, Conductor's workers are **role-differentiated** and **mixed-vendor** (claude/codex/pi side by side), and they **survive the orchestrator** — a crashed driver doesn't kill the team.
+**Mental model:** "Run a *team* — a builder, a validator, a reviewer — each as a real, visible, attachable agent pane, with one orchestrator driving them." Unlike [Swarm's](Swarm) fan-out of competing attempts, Conductor's workers are **role-differentiated** and **mixed-vendor** (claude/codex/pi side by side), and they **survive the orchestrator** — a crashed driver doesn't kill the team.
 
 Repo: [StructuPath/herdr-conductor](https://github.com/StructuPath/herdr-conductor) · Full reference: the repo [README](https://github.com/StructuPath/herdr-conductor#readme)
 
@@ -42,12 +42,9 @@ conductor_teardown
 2. **Warm by default** — a cold interactive agent opens on a welcome screen and drops its first prompt; `conductor_start_worker` warms it. `--no-warm` to skip.
 3. **Files both directions** — mission in via `.conductor/task.md`, result out via `.conductor/report.md` (auto-gitignored). Panes are for humans to watch and attach to.
 
-## The composition
+## Alongside the other plugins
 
-```
-CONDUCTOR decides   →   SWARM isolates        →   GUARD enforces
-(this plugin)           (worktree per writer)     (read-only audit for review roles)
-```
+Conductor, Swarm, and Guard can be installed together, but they do **not** form one automatic runtime pipeline. Conductor creates and reconciles its own worktrees itself and does not delegate worktree creation or harvest to Swarm. Guard is a separate text-policy and audit layer, not an enforcement step Conductor hands work to. See the canonical guide at [herdr.structupath.ai/docs/conductor](https://herdr.structupath.ai/docs/conductor/) for the current, pinned details.
 
 ## Requirements
 
